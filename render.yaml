@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: telegram-vps-rdp-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
